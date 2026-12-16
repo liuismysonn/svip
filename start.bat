@@ -88,6 +88,20 @@ if errorlevel 1 (
 )
 echo       依赖检查通过
 
+REM 后端入口预检：在独立窗口启动前先确认应用能正常导入，
+REM 否则后端会在后台静默崩溃，导致 wait_ready 超时、浏览器不弹出。
+"%PY%" -c "import src.main" >nul 2>&1
+if errorlevel 1 (
+    echo.
+    echo [错误] 后端应用加载失败。详细错误：
+    "%PY%" -c "import src.main"
+    echo.
+    echo        请按上方错误提示修复后重试。
+    pause
+    exit /b 1
+)
+echo       后端入口检查通过
+
 REM ==================== 3. 数据库 ====================
 echo [3/5] 准备数据库 ...
 "%PY%" bootstrap_db.py
