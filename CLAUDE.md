@@ -67,11 +67,12 @@
 
 ## 产物审核与提交流程
 
-用户输入命令 `rongchuang-review-commit-push` 时，对当次生成的全部产物执行以下三步：
+斜杠命令 `/rongchuang-review-commit-push`（定义于 `.claude/commands/rongchuang-review-commit-push.md`）或用户输入文字 `rongchuang-review-commit-push` 时，对当次生成的全部产物执行以下三步：
 
 1. **双智能体并行审核**：并行启动两个子智能体对产物进行审查：
    - `AI-Review-Agent`：由 AI 审查（对照需求、代码风格与测试指南逐项检查）
    - `My-Review-Agent`：由用户自己审查（子智能体汇总问题清单交用户确认/批注）
+   两者定义文件位于 `.claude/agents/AI-Review-Agent.md` 与 `.claude/agents/My-Review-Agent.md`，启动子智能体时直接以该名称调用。
    两者均通过后方可进入下一步；任一项未通过则修复后重新审核。
 2. **本地提交**：审核通过后，将全部产物提交到本地 git 仓库。commit 消息由用户指定，不得擅自编造；未提供时向用户询问。
 3. **推送远程**：本地提交成功后，必须 `git push github` 推送到 GitHub 远程仓库（`github` remote，https://github.com/liuismysonn/svip.git；`origin` 为 Gitee 备用远程）。
