@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page="dashboard">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>工作台 · 辰光 Agent 平台（静态原型）</title>
+  <link rel="stylesheet" href="../assets/tokens.css" />
+  <link rel="stylesheet" href="../assets/base.css" />
+  <link rel="stylesheet" href="../assets/layout.css" />
+  <link rel="stylesheet" href="../assets/theme.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="app-shell">
+    <!-- 侧栏（菜单由 app-shell.js 按权限码渲染；系统管理组仅当三项全隐藏时整组消失） -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">辰</span>
+        <span class="brand-name">辰光 Agent 平台</span>
+      </div>
+      <nav class="menu-root" aria-label="主导航"><!-- 由 app-shell.js 渲染 --></nav>
+      <div class="role-switcher">
+        <div class="rs-label">演示角色（权限显隐）</div>
+        <select aria-label="切换演示角色">
+          <option value="admin">admin · 超级用户</option>
+          <option value="operator">operator · 操作员</option>
+          <option value="viewer">viewer · 只读</option>
+        </select>
+        <div class="rs-tip">演示：admin</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="面包屑"><!-- 由 app-shell.js 渲染 --></nav>
+        <div class="topbar-right">
+          <button class="sidebar-toggle" type="button" aria-label="折叠侧栏">≡ 折叠</button>
+          <span class="user-chip">
+            <span class="avatar" aria-hidden="true">A</span>
+            <span>admin（<span class="role-text">超级用户</span>）</span>
+          </span>
+        </div>
+      </header>
+
+      <main id="main" class="content">
+        <header class="page-head">
+          <h1>工作台</h1>
+          <p class="page-sub">平台运行概览（Mock 数据 · V2 中对话日志/统计页仍走 Mock，菜单仅登录可见）</p>
+        </header>
+
+        <!-- 统计卡片：测距卡片 + 表格结合，统计卡片用温暖点缀色（设计系统 §2 体验 3） -->
+        <section class="stats-row" aria-label="核心指标">
+          <article class="stat-card">
+            <div class="stat-label">Agent 总数</div>
+            <div class="stat-value">12</div>
+            <div class="stat-trend up">▲ 2 本周新增</div>
+          </article>
+          <article class="stat-card mint">
+            <div class="stat-label">近 7 日调用量</div>
+            <div class="stat-value">8,432</div>
+            <div class="stat-trend up">▲ 12.4% 环比上周</div>
+          </article>
+          <article class="stat-card warn">
+            <div class="stat-label">近 7 日成本（¥）</div>
+            <div class="stat-value">356.20</div>
+            <div class="stat-trend down">▼ 3.1% 环比上周</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-label">平均成功率</div>
+            <div class="stat-value">97.6%</div>
+            <div class="stat-trend up">▲ 0.8pp 环比上周</div>
+          </article>
+        </section>
+
+        <div class="grid-12">
+          <section class="card col-8" aria-label="Agent 运行概览">
+            <div class="card-title">Agent 运行概览（最近）</div>
+            <div class="table-wrap" style="max-height:360px">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>名称</th><th>类型</th><th>状态</th><th>模型</th>
+                    <th>7 日调用</th><th>成功率</th><th>最近运行</th><th aria-label="操作"></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-selectable>
+                    <td>客服助手 · 售前</td><td>conversation</td>
+                    <td><span class="badge badge-ok">active</span></td>
+                    <td>gpt-4o-mini</td><td>3,201</td><td>98.2%</td><td>2026-12-17 09:41</td>
+                    <td><div class="row-actions"><button class="btn btn-secondary btn-sm" data-perm="agent:*">详情</button></div></td>
+                  </tr>
+                  <tr data-selectable>
+                    <td>合同分析 Agent</td><td>analysis</td>
+                    <td><span class="badge badge-ok">active</span></td>
+                    <td>qwen-max</td><td>1,104</td><td>95.7%</td><td>2026-12-17 08:12</td>
+                    <td><div class="row-actions"><button class="btn btn-secondary btn-sm" data-perm="agent:*">详情</button></div></td>
+                  </tr>
+                  <tr data-selectable>
+                    <td>文案创作 · 营销</td><td>creative</td>
+                    <td><span class="badge badge-warn">draft</span></td>
+                    <td>claude-3-haiku</td><td>0</td><td>—</td><td>—</td>
+                    <td><div class="row-actions"><button class="btn btn-secondary btn-sm" data-perm="agent:*">详情</button></div></td>
+                  </tr>
+                  <tr data-selectable>
+                    <td>工单流转（测试）</td><td>workflow</td>
+                    <td><span class="badge badge-err">error</span></td>
+                    <td>gpt-4o-mini</td><td>402</td><td>71.3%</td><td>2026-12-16 22:03</td>
+                    <td><div class="row-actions"><button class="btn btn-secondary btn-sm" data-perm="agent:*">详情</button></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card col-4" aria-label="快捷入口">
+            <div class="card-title">快捷入口</div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <a class="btn btn-secondary" href="agent.html">◈ Agent 管理</a>
+              <a class="btn btn-secondary" href="model.html">⚙ 模型管理</a>
+              <a class="btn btn-secondary" href="knowledge.html">▤ 知识库</a>
+              <a class="btn btn-secondary" href="analytics.html">◔ 数据统计</a>
+            </div>
+          </section>
+
+          <section class="card col-12" aria-label="对话日志摘要">
+            <div class="card-title">对话日志摘要（Mock）<a class="btn btn-secondary btn-sm" href="conversation.html">查看全部</a></div>
+            <div class="table-wrap" style="max-height:260px">
+              <table class="data-table">
+                <thead>
+                  <tr><th>时间</th><th>Agent</th><th>用户</th><th>轮次</th><th>耗时</th><th>满意度</th></tr>
+                </thead>
+                <tbody>
+                  <tr data-selectable><td>09:41:02</td><td>客服助手 · 售前</td><td>user_201</td><td>6</td><td>4.2s</td><td>4.8 / 5</td></tr>
+                  <tr data-selectable><td>09:37:55</td><td>客服助手 · 售前</td><td>user_118</td><td>3</td><td>2.1s</td><td>5.0 / 5</td></tr>
+                  <tr data-selectable><td>08:12:31</td><td>合同分析 Agent</td><td>internal_07</td><td>2</td><td>9.8s</td><td>—</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/perm-data.js"></script>
+  <script src="../assets/app-shell.js"></script>
+</body>
+</html>

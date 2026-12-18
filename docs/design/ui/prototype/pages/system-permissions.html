@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page="system-permissions">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>权限管理 · 辰光 Agent 平台（静态原型）</title>
+  <link rel="stylesheet" href="../assets/tokens.css" />
+  <link rel="stylesheet" href="../assets/base.css" />
+  <link rel="stylesheet" href="../assets/layout.css" />
+  <link rel="stylesheet" href="../assets/theme.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="logo" aria-hidden="true">辰</span><span class="brand-name">辰光 Agent 平台</span></div>
+      <nav class="menu-root" aria-label="主导航"></nav>
+      <div class="role-switcher">
+        <div class="rs-label">演示角色（权限显隐）</div>
+        <select aria-label="切换演示角色">
+          <option value="admin">admin · 超级用户</option>
+          <option value="operator">operator · 操作员</option>
+          <option value="viewer">viewer · 只读</option>
+        </select>
+        <div class="rs-tip">演示：admin</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="面包屑"></nav>
+        <div class="topbar-right">
+          <button class="sidebar-toggle" type="button" aria-label="折叠侧栏">≡ 折叠</button>
+          <span class="user-chip"><span class="avatar" aria-hidden="true">A</span><span>admin（<span class="role-text">超级用户</span>）</span></span>
+        </div>
+      </header>
+
+      <main id="main" class="content">
+        <header class="page-head">
+          <h1>权限管理</h1>
+          <!-- PRD V2 §4.2：GET permission:list / POST permission:create / PUT permission:update / DELETE permission:delete -->
+          <p class="page-sub">
+            权限码：列表 <code>permission:list</code> · 新建 <code>permission:create</code> ·
+            编辑 <code>permission:update</code> · 删除 <code>permission:delete</code>（混合粒度：业务通配 + 系统细粒度，PRD V2 §2.1）
+          </p>
+        </header>
+
+        <div class="view-tabs" role="tablist" aria-label="视图切换">
+          <button class="active" data-view="list" role="tab" aria-selected="true">权限码列表</button>
+          <button data-view="create" role="tab" aria-selected="false">新建权限码</button>
+        </div>
+
+        <!-- 视图 1：权限码列表（PERM_DEFS 全量，含 V2 补齐的 6 条） -->
+        <section class="view" id="view-list" aria-label="权限码列表">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <div class="search-box">
+                <input id="perm-search" type="search" placeholder="搜索权限码 / 模块…" aria-label="搜索权限码" />
+                <span class="search-hint">500ms 延迟</span>
+              </div>
+              <select aria-label="模块筛选">
+                <option>全部模块</option><option>agent</option><option>model</option><option>prompt</option>
+                <option>knowledge</option><option>tool</option><option>user</option><option>role</option><option>permission</option>
+              </select>
+            </div>
+            <div class="toolbar-right">
+              <button class="btn btn-primary" data-perm="permission:create">＋ 新建权限码</button>
+              <button class="btn btn-secondary" data-perm="permission:create" data-demo-403>测试 403 toast</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>权限码</th><th>模块</th><th>类型</th><th>说明</th><th aria-label="操作"></th></tr></thead>
+              <tbody>
+                <tr data-selectable><td>agent:*</td><td>agent</td><td><span class="badge badge-muted">通配</span></td><td>Agent 模块全部操作</td>
+                  <td><div class="row-actions"><button class="btn btn-secondary btn-sm" data-perm="permission:update">编辑</button><button class="link-danger" data-perm="permission:delete" data-confirm="perm">删除</button></div></td></tr>
+                <tr data-selectable><td>model:*</td><td>model</td><td><span class="badge badge-muted">通配</span></td><td>模型与供应商全部操作</td>
+                  <td><div class="row-actions"><button class="btn btn-secondary btn-sm" data-perm="permission:update">编辑</button><button class="link-danger" data-perm="permission:delete" data-confirm="perm">删除</button></div></td></tr>
+                <tr data-selectable><td>prompt:*</td><td>prompt</td><td><span class="badge badge-muted">通配</span></td><td>Prompt 模块全部操作</td>
+                  <td><div class="row-actions"><button class="btn btn-secondary btn-sm" data-perm="permission:update">编辑</button><button class="link-danger" data-perm="permission:delete" data-confirm="perm">删除</button></div></td></tr>
+                <tr data-selectable><td>knowledge:*</td><td>knowledge</td><td><span class="badge badge-muted">通配</span></td><td>知识库模块全部操作</td>
+                  <td><div class="row-actions"><button class="btn btn-secondary btn-sm" data-perm="permission:update">编辑</button><button class="link-danger" data-perm="permission:delete" data-confirm="perm">删除</button></div></td></tr>
+                <tr data-selectable><td>tool:*</td><td>tool</td><td><span class="badge badge-muted">通配</span></td><td>工具模块全部操作</td>
+                  <td><div class="row-actions"><button class="btn btn-secondary btn-sm" data-perm="permission:update">编辑</button><button class="link-danger" data-perm="permission:delete" data-confirm="perm">删除</button></div></td></tr>
+                <tr data-selectable><td>user:list</td><td>user</td><td><span class="badge badge-muted">细粒度</span></td><td>查看用户</td>
+                  <td><div class="row-actions"><button class="btn btn-secondary btn-sm" data-perm="permission:update">编辑</button><button class="link-danger" data-perm="permission:delete" data-confirm="perm">删除</button></div></td></tr>
+                <tr data-selectable><td>user:create</td><td>user</td><td><span class="badge badge-muted">细粒度</span></td><td>新建用户</td>
+                  <td><div class="row-actions"><button class="btn btn-secondary btn-sm" data-perm="permission:update">编辑</button><button class="link-danger" data-perm="permission:delete" data-confirm="perm">删除</button></div></td></tr>
+                <tr data-selectable><td>user:delete</td><td>user</td><td><span class="badge badge-muted">细粒度</span></td><td>删除用户（验收用例 6：删除后持有者 403 立即生效）</td>
+                  <td><div class="row-actions"><button class="btn btn-secondary btn-sm" data-perm="permission:update">编辑</button><button class="link-danger" data-perm="permission:delete" data-confirm="perm">删除</button></div></td></tr>
+                <tr data-selectable><td>role:create / role:update / role:delete</td><td>role</td><td><span class="badge badge-muted">细粒度</span></td><td>V2 补齐的 3 条角色码</td>
+                  <td><div class="row-actions"><button class="btn btn-secondary btn-sm" data-perm="permission:update">编辑</button><button class="link-danger" data-perm="permission:delete" data-confirm="perm">删除</button></div></td></tr>
+                <tr data-selectable><td>permission:create / :update / :delete</td><td>permission</td><td><span class="badge badge-muted">细粒度</span></td><td>V2 补齐的 3 条权限码</td>
+                  <td><div class="row-actions"><button class="btn btn-secondary btn-sm" data-perm="permission:update">编辑</button><button class="link-danger" data-perm="permission:delete" data-confirm="perm">删除</button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <nav class="pagination" aria-label="分页">
+            <span>共 20 条（表为节选）</span>
+            <button aria-label="上一页" disabled>«</button>
+            <button class="active">1</button><button>2</button>
+            <button aria-label="下一页">»</button>
+            <span>10 条/页</span>
+          </nav>
+        </section>
+
+        <!-- 视图 2：新建权限码 -->
+        <section class="view" id="view-create" hidden aria-label="新建权限码">
+          <form class="card" novalidate style="max-width:640px" aria-label="新建权限码表单">
+            <div class="card-title">新建权限码（POST /api/v1/permissions · permission:create）</div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="field-label" for="pc-code">权限码 <span class="req">*</span></label>
+                <input id="pc-code" type="text" value="agent:publish" data-validate="required" />
+                <div class="field-check" aria-live="polite"></div>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="pc-module">模块 <span class="req">*</span></label>
+                <select id="pc-module"><option>agent</option><option>model</option><option>prompt</option><option>knowledge</option><option>tool</option><option>user</option><option>role</option><option>permission</option></select>
+                <div class="field-check" aria-live="polite"></div>
+              </div>
+              <div class="form-field span-2">
+                <label class="field-label" for="pc-desc">说明</label>
+                <input id="pc-desc" type="text" value="发布 Agent 到生产（将来细拆预留）" />
+                <div class="field-check" aria-live="polite"></div>
+              </div>
+            </div>
+            <p style="font-size:12px;color:var(--text-muted);margin-top:12px">
+              提示：业务模块当前采用通配 <code>模块:*</code> 粒度（PRD V2 §一 非目标），细粒度码为将来扩展预留。
+            </p>
+            <div style="display:flex;justify-content:flex-end;gap:12px;margin-top:16px">
+              <button type="button" class="btn btn-secondary">取消</button>
+              <button type="submit" class="btn btn-primary" data-perm="permission:create">创建权限码</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/perm-data.js"></script>
+  <script src="../assets/app-shell.js"></script>
+  <script>
+    document.querySelectorAll(".view-tabs [data-view]").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        document.querySelectorAll(".view-tabs [data-view]").forEach(function (t) { t.classList.remove("active"); t.setAttribute("aria-selected", "false"); });
+        tab.classList.add("active"); tab.setAttribute("aria-selected", "true");
+        document.querySelectorAll(".view").forEach(function (v) { v.hidden = true; });
+        document.getElementById("view-" + tab.dataset.view).hidden = false;
+        CG.applyPermGates();
+      });
+    });
+    CG.wireSearch(document.getElementById("perm-search"), function (q) { CG.toast("搜索「" + (q || "（空）") + "」（原型演示）", "success"); });
+    document.querySelectorAll("[data-confirm='perm']").forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        CG.confirmDialog({
+          title: "确认删除该权限码？",
+          message: "删除后（验收用例 6）所有持有该码的角色下一次请求即被 403，无需重新登录。",
+          onConfirm: function () { CG.toast("已删除：持有者下次请求即 403（原型演示）", "success"); }
+        });
+      });
+    });
+    var b403 = document.querySelector("[data-demo-403]");
+    if (b403) b403.addEventListener("click", function () { CG.cg403Toast(); });
+    var form = document.querySelector("#view-create form");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ok = true;
+      form.querySelectorAll("[data-validate]").forEach(function (f) { if (!CG._validateField(f)) ok = false; });
+      if (ok) CG.toast("权限码已创建（原型演示）", "success");
+    });
+  </script>
+</body>
+</html>

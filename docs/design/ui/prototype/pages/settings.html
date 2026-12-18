@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page="settings">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>系统设置 · 辰光 Agent 平台（静态原型）</title>
+  <link rel="stylesheet" href="../assets/tokens.css" />
+  <link rel="stylesheet" href="../assets/base.css" />
+  <link rel="stylesheet" href="../assets/layout.css" />
+  <link rel="stylesheet" href="../assets/theme.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">辰</span>
+        <span class="brand-name">辰光 Agent 平台</span>
+      </div>
+      <nav class="menu-root" aria-label="主导航"></nav>
+      <div class="role-switcher">
+        <div class="rs-label">演示角色（权限显隐）</div>
+        <select aria-label="切换演示角色">
+          <option value="admin">admin · 超级用户</option>
+          <option value="operator">operator · 操作员</option>
+          <option value="viewer">viewer · 只读</option>
+        </select>
+        <div class="rs-tip">演示：admin</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="面包屑"></nav>
+        <div class="topbar-right">
+          <button class="sidebar-toggle" type="button" aria-label="折叠侧栏">≡ 折叠</button>
+          <span class="user-chip">
+            <span class="avatar" aria-hidden="true">A</span>
+            <span>admin（<span class="role-text">超级用户</span>）</span>
+          </span>
+        </div>
+      </header>
+
+      <main id="main" class="content">
+        <header class="page-head">
+          <h1>系统设置</h1>
+          <p class="page-sub">全局默认参数（字段对齐 V1 app/src/services/types/system.ts 的 SystemSettings）</p>
+        </header>
+
+        <!-- 表单：blur 校验 + 校验图标/文字并列（设计系统 §1/§4） -->
+        <form novalidate class="card" style="max-width:720px" aria-label="系统设置表单">
+          <div class="card-title">基本设置</div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="field-label" for="st-name">系统名称 <span class="req" aria-hidden="true">*</span></label>
+              <input id="st-name" type="text" value="辰光 Agent 平台" data-validate="required" />
+              <div class="field-check" aria-live="polite"></div>
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="st-lang">默认语言</label>
+              <select id="st-lang">
+                <option selected>zh-CN（简体中文）</option>
+                <option>en-US（English）</option>
+              </select>
+              <div class="field-check" aria-live="polite"></div>
+            </div>
+            <div class="form-field span-2">
+              <label class="field-label" for="st-desc">系统描述</label>
+              <textarea id="st-desc" rows="2">企业级智能 Agent 管理平台：Agent 编排、模型接入、知识库 RAG、工具调用。</textarea>
+              <div class="field-check" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="card-title" style="margin-top:24px">默认模型参数</div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="field-label" for="st-model">默认模型</label>
+              <select id="st-model">
+                <option selected>gpt-4o-mini（OpenAI）</option>
+                <option>qwen-max（阿里云）</option>
+                <option>claude-3-haiku（Anthropic）</option>
+              </select>
+              <div class="field-check" aria-live="polite"></div>
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="st-temp">默认温度（0–2）</label>
+              <input id="st-temp" type="number" min="0" max="2" step="0.1" value="0.7" data-validate="number" />
+              <div class="field-check" aria-live="polite"></div>
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="st-tokens">默认最大 Token</label>
+              <input id="st-tokens" type="number" min="1" value="4096" data-validate="number" />
+              <div class="field-check" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div class="card-title" style="margin-top:24px">邮件（SMTP）</div>
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="field-label" for="st-smtp">SMTP 服务器</label>
+              <input id="st-smtp" type="text" value="smtp.chenguang.cn" data-validate="required" />
+              <div class="field-check" aria-live="polite"></div>
+            </div>
+            <div class="form-field">
+              <label class="field-label" for="st-port">端口</label>
+              <input id="st-port" type="number" value="465" data-validate="number" />
+              <div class="field-check" aria-live="polite"></div>
+            </div>
+            <div class="form-field span-2">
+              <label class="field-label" for="st-mail">发件邮箱 <span class="req" aria-hidden="true">*</span></label>
+              <input id="st-mail" type="email" value="no-reply@chenguang.cn" data-validate="email" />
+              <div class="field-check" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:12px;margin-top:24px">
+            <button type="button" class="btn btn-secondary">取消</button>
+            <button type="submit" class="btn btn-primary">保存设置</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/perm-data.js"></script>
+  <script src="../assets/app-shell.js"></script>
+  <script>
+    document.querySelector('form[aria-label="系统设置表单"]').addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ok = true;
+      this.querySelectorAll("[data-validate]").forEach(function (f) {
+        if (!CG._validateField(f)) ok = false;
+      });
+      if (ok) CG.toast("设置已保存（原型演示，不发送请求）", "success");
+    });
+  </script>
+</body>
+</html>

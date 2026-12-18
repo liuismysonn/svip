@@ -1,0 +1,358 @@
+/* ============================================================
+ * layout.css — 侧栏 + 顶栏 + 内容区骨架
+ * 依据: ChenguangAgentDesign.md §1/§2（侧栏 240px、面包屑 > 分隔、
+ *       桌面 12 栅格；悬停折叠 transform:translateX(.2s)）
+ * 仅 PC 端，无任何移动端断点（U1）。
+ * ============================================================ */
+
+/* ---------- 应用骨架：左侧固定侧栏 + 右侧自适应主区 ---------- */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ---------- 侧边栏（240px，悬停折叠动画） ---------- */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--sidebar-width);
+  background: var(--color-primary);
+  color: var(--text-inverse);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-med);
+  z-index: 30;
+}
+
+/* 折叠态：仅露出 56px 图标条（transform 位移，设计文档 §4 交互细节） */
+body.sidebar-collapsed .sidebar {
+  transform: translateX(calc(-1 * var(--sidebar-width) + var(--sidebar-collapsed-width)));
+}
+
+.sidebar .brand {
+  height: var(--topbar-height);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 var(--sp-4);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  font-family: var(--font-display);
+  font-size: 18px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.sidebar .brand .logo {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  border-radius: var(--radius-ctl);
+  background: var(--color-accent);
+  color: var(--text-on-accent);
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.sidebar .brand .brand-name {
+  overflow: hidden;
+}
+
+body.sidebar-collapsed .brand .brand-name,
+body.sidebar-collapsed .menu-label,
+body.sidebar-collapsed .menu-group-title {
+  opacity: 0;
+  width: 0;
+}
+
+.sidebar nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--sp-3) 0;
+}
+
+.menu-group-title {
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.45);
+  padding: var(--sp-3) var(--sp-4) var(--sp-1);
+  white-space: nowrap;
+}
+
+.menu-item,
+.menu-subitem {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: 8px var(--sp-4);
+  color: rgba(255, 255, 255, 0.82);
+  font-size: var(--fs-base);
+  white-space: nowrap;
+  transition: background var(--transition-fast);
+}
+
+.menu-subitem {
+  padding-left: var(--sp-7);
+  font-size: var(--fs-sm);
+}
+
+.menu-item:hover,
+.menu-subitem:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-inverse);
+}
+
+.menu-item .mi-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-sm);
+}
+
+/* 选中态：左侧强调条 + 主色浅底（"悬停+选中"交互，设计文档 §2） */
+.menu-item.active,
+.menu-subitem.active {
+  background: rgba(239, 164, 127, 0.16);
+  color: var(--text-inverse);
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+
+/* 侧栏底部：角色切换演示控件（Task 2） */
+.sidebar .role-switcher {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: var(--sp-3) var(--sp-4);
+}
+
+.role-switcher .rs-label {
+  font-size: var(--fs-xs);
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: var(--sp-2);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.role-switcher select {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-inverse);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-ctl);
+  padding: 6px var(--sp-2);
+  font-size: var(--fs-sm);
+}
+
+.role-switcher select option {
+  color: var(--text-body);
+  background: var(--surface);
+}
+
+.role-switcher .rs-tip {
+  font-size: var(--fs-xs);
+  color: rgba(255, 255, 255, 0.45);
+  margin-top: var(--sp-1);
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* ---------- 主区（侧栏右侧自适应） ---------- */
+.main-area {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  min-width: 0; /* 防止表格撑破 */
+  display: flex;
+  flex-direction: column;
+  transition: margin-left var(--transition-med);
+}
+
+body.sidebar-collapsed .main-area {
+  margin-left: var(--sidebar-collapsed-width);
+}
+
+/* ---------- 顶栏（面包屑 + 用户信息） ---------- */
+.topbar {
+  height: var(--topbar-height);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--page-padding);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+/* 面包屑：灰色文字，> 分隔（设计文档 §2 关键体验 2） */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  min-width: 0;
+}
+
+.breadcrumb .bc-sep {
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.breadcrumb a:last-child {
+  color: var(--text-strong);
+  font-weight: 600;
+}
+
+.topbar .topbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex: 0 0 auto;
+}
+
+.topbar .user-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  color: var(--text-body);
+}
+
+.user-chip .avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--text-on-accent);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+}
+
+/* 折叠侧栏触发器 */
+.sidebar-toggle {
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  border-radius: var(--radius-ctl);
+  padding: 4px 10px;
+  cursor: pointer;
+  color: var(--text-body);
+  font-size: var(--fs-sm);
+}
+
+.sidebar-toggle:hover {
+  background: var(--color-neutral);
+}
+
+/* ---------- 内容区（12 栅格） ---------- */
+.content {
+  padding: var(--page-padding);
+  width: 100%;
+}
+
+/* 12 列桌面栅格（设计文档 §1 版式；仅 PC，无移动端断点 U1） */
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-cols), 1fr);
+  gap: var(--gutter);
+}
+
+/* 栅格跨列工具类 */
+.col-12 { grid-column: span 12; }
+.col-6  { grid-column: span 6; }
+.col-4  { grid-column: span 4; }
+.col-3  { grid-column: span 3; }
+.col-8  { grid-column: span 8; }
+.col-9  { grid-column: span 9; }
+
+/* 统计卡片行（4 张卡各占 3 列，暖色点缀，设计文档 §2 关键体验 3） */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gutter);
+  margin-bottom: var(--sp-5);
+}
+
+/* 工具栏（搜索框 + 操作按钮，列表页通用） */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-4);
+  flex-wrap: wrap;
+}
+
+.toolbar .toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  flex-wrap: wrap;
+}
+
+.toolbar .toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+/* 视图切换 Tab（列表/详情/版本等视图切换，Task 4 通用） */
+.view-tabs {
+  display: flex;
+  gap: var(--sp-1);
+  border-bottom: 2px solid var(--border-soft);
+  margin-bottom: var(--sp-4);
+}
+
+.view-tabs a,
+.view-tabs button {
+  padding: 8px var(--sp-4);
+  font-size: var(--fs-base);
+  color: var(--text-muted);
+  border: none;
+  background: none;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  font-family: var(--font-body);
+}
+
+.view-tabs a.active,
+.view-tabs button.active {
+  color: var(--text-strong);
+  font-weight: 600;
+  border-bottom-color: var(--color-accent);
+}
+
+/* 登录页全屏居中骨架（无侧栏） */
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--color-primary);
+  padding: var(--sp-5);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-raised);
+  padding: var(--sp-6);
+}
+
+/* 403 演示区（Task 2 Step 2） */
+.deny-demo {
+  margin-top: var(--sp-5);
+  padding: var(--sp-4);
+  background: var(--color-neutral);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-card);
+}

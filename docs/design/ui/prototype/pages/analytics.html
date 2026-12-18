@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page="analytics">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数据统计 · 辰光 Agent 平台（静态原型）</title>
+  <link rel="stylesheet" href="../assets/tokens.css" />
+  <link rel="stylesheet" href="../assets/base.css" />
+  <link rel="stylesheet" href="../assets/layout.css" />
+  <link rel="stylesheet" href="../assets/theme.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="logo" aria-hidden="true">辰</span><span class="brand-name">辰光 Agent 平台</span></div>
+      <nav class="menu-root" aria-label="主导航"></nav>
+      <div class="role-switcher">
+        <div class="rs-label">演示角色（权限显隐）</div>
+        <select aria-label="切换演示角色">
+          <option value="admin">admin · 超级用户</option>
+          <option value="operator">operator · 操作员</option>
+          <option value="viewer">viewer · 只读</option>
+        </select>
+        <div class="rs-tip">演示：admin</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="面包屑"></nav>
+        <div class="topbar-right">
+          <button class="sidebar-toggle" type="button" aria-label="折叠侧栏">≡ 折叠</button>
+          <span class="user-chip"><span class="avatar" aria-hidden="true">A</span><span>admin（<span class="role-text">超级用户</span>）</span></span>
+        </div>
+      </header>
+
+      <main id="main" class="content">
+        <header class="page-head">
+          <h1>数据统计</h1>
+          <!-- PRD V2 §5.2/§5.4：数据统计 V2 无后端路由，页面走 Mock，菜单仅登录可见（不挂权限码） -->
+          <p class="page-sub">
+            用量 / 成本 / 评估（Mock 数据）· 本菜单<b>仅登录可见，不挂权限码</b>（PRD V2 §5.2/§5.4）；
+            图表为占位图形，最终实现替换为面积图/柱状图（同色系卡片 + 暖色点缀，设计系统 §3 推荐）
+          </p>
+        </header>
+
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <select aria-label="时间范围"><option>近 7 天</option><option>近 30 天</option><option>自定义</option></select>
+            <select aria-label="维度"><option>按 Agent</option><option>按模型</option></select>
+          </div>
+          <div class="toolbar-right"><button class="btn btn-secondary">导出报告（Mock）</button></div>
+        </div>
+
+        <!-- 统计卡：暖色点缀（AnalyticsOverview） -->
+        <section class="stats-row" aria-label="核心指标">
+          <article class="stat-card"><div class="stat-label">总调用量</div><div class="stat-value">48,201</div><div class="stat-trend up">▲ 12.4%</div></article>
+          <article class="stat-card mint"><div class="stat-label">Token 消耗</div><div class="stat-value">21.4M</div><div class="stat-trend up">▲ 8.2%</div></article>
+          <article class="stat-card warn"><div class="stat-label">总成本（¥）</div><div class="stat-value">1,836</div><div class="stat-trend down">▼ 3.1%</div></article>
+          <article class="stat-card"><div class="stat-label">平均延迟</div><div class="stat-value">2.1s</div><div class="stat-trend up">▼ 0.2s（变快）</div></article>
+        </section>
+
+        <div class="grid-12">
+          <!-- 图表占位 + 表格结合（Task 5 Step 2） -->
+          <section class="card col-8" aria-label="调用量趋势">
+            <div class="card-title">调用量 / Token / 成本 趋势（占位图形，非真实图表）</div>
+            <div class="chart-placeholder">
+              <span class="cp-icon">▁▃▅▇▅▃▂▁</span>
+              面积图占位：调用量（暖金）与成本（薄荷绿）双系列，最终实现使用同色系卡片风格
+              <span class="sparkbars" style="margin-top:12px" aria-hidden="true">
+                <i style="height:38%"></i><i style="height:52%"></i><i style="height:61%"></i>
+                <i style="height:82%"></i><i style="height:74%"></i><i style="height:55%"></i>
+                <i style="height:42%"></i><i style="height:36%"></i>
+              </span>
+            </div>
+            <div class="table-wrap" style="max-height:280px;margin-top:12px">
+              <table class="data-table">
+                <thead><tr><th>日期</th><th>调用</th><th>输入 Token</th><th>输出 Token</th><th>成本（¥）</th><th>成功率</th></tr></thead>
+                <tbody>
+                  <tr data-selectable><td>2026-12-16</td><td>1,842</td><td>820K</td><td>341K</td><td>62.4</td><td>98.1%</td></tr>
+                  <tr data-selectable><td>2026-12-15</td><td>2,106</td><td>934K</td><td>402K</td><td>71.9</td><td>97.6%</td></tr>
+                  <tr data-selectable><td>2026-12-14</td><td>1,630</td><td>701K</td><td>298K</td><td>55.3</td><td>98.4%</td></tr>
+                  <tr data-selectable><td>2026-12-13</td><td>2,461</td><td>1.05M</td><td>461K</td><td>83.2</td><td>96.8%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card col-4" aria-label="成本分析">
+            <div class="card-title">成本分析（CostAnalysis · 占位）</div>
+            <dl class="desc-list">
+              <dt>月度成本</dt><dd>¥1,836</dd>
+              <dt>日均成本</dt><dd>¥61.2</dd>
+              <dt>月末预估</dt><dd>¥2,450</dd>
+              <dt>预算余额</dt><dd>¥3,550（¥5,000 预算）</dd>
+            </dl>
+            <div class="chart-placeholder" style="min-height:140px;margin-top:12px">
+              <span class="cp-icon">◧◨</span>成本按模型分布（柱状占位）
+            </div>
+          </section>
+
+          <section class="card col-12" aria-label="Agent 维度统计">
+            <div class="card-title">按 Agent 统计（AgentAnalytics）</div>
+            <div class="table-wrap" style="max-height:280px">
+              <table class="data-table">
+                <thead><tr><th>Agent</th><th>调用</th><th>Token</th><th>成本（¥）</th><th>成功率</th><th>平均延迟</th></tr></thead>
+                <tbody>
+                  <tr data-selectable><td>客服助手 · 售前</td><td>3,201</td><td>2.1M</td><td>412.6</td><td>98.2%</td><td>1.8s</td></tr>
+                  <tr data-selectable><td>合同分析 Agent</td><td>1,104</td><td>4.8M</td><td>934.1</td><td>95.7%</td><td>4.6s</td></tr>
+                  <tr data-selectable><td>工单流转（测试）</td><td>402</td><td>1.6M</td><td>312.8</td><td>71.3%</td><td>6.2s</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="card col-12" aria-label="质量评估">
+            <div class="card-title">质量评估（Evaluation · Mock）</div>
+            <div class="grid-12">
+              <div class="col-3"><div class="stat-card" style="margin-bottom:0"><div class="stat-label">平均满意度</div><div class="stat-value">4.6 / 5</div></div></div>
+              <div class="col-3"><div class="stat-card mint" style="margin-bottom:0"><div class="stat-label">标注覆盖率</div><div class="stat-value">72%</div></div></div>
+              <div class="col-3"><div class="stat-card warn" style="margin-bottom:0"><div class="stat-label">待优化 Agent</div><div class="stat-value">2</div></div></div>
+              <div class="col-3"><div class="stat-card" style="margin-bottom:0"><div class="stat-label">平均评分</div><div class="stat-value">4.4 / 5</div></div></div>
+            </div>
+            <div class="table-wrap" style="max-height:200px;margin-top:12px">
+              <table class="data-table">
+                <thead><tr><th>常见问题（CommonIssue）</th><th>次数</th><th>占比</th><th>趋势</th></tr></thead>
+                <tbody>
+                  <tr data-selectable><td>答非所问（RAG 未命中）</td><td>86</td><td>34%</td><td><span class="badge badge-warn">上升</span></td></tr>
+                  <tr data-selectable><td>工具调用超时</td><td>52</td><td>21%</td><td><span class="badge badge-ok">下降</span></td></tr>
+                  <tr data-selectable><td>长文本截断</td><td>41</td><td>16%</td><td><span class="badge badge-muted">持平</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/perm-data.js"></script>
+  <script src="../assets/app-shell.js"></script>
+</body>
+</html>

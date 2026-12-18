@@ -1,0 +1,97 @@
+/* ============================================================
+ * tokens.css — 辰光 Agent 平台 · 设计系统单一数据源（Design Tokens）
+ * 依据: docs/design/ui/ChenguangAgentDesign.md §1
+ * 所有页面 CSS 必须引用此处变量，不得硬编码主题色。
+ * ============================================================ */
+
+:root {
+  /* ---------- 颜色（ChenguangAgentDesign.md §1 色板） ---------- */
+  /* 原色：深蓝灰；强调：暖金；辅助：薄荷绿；中性：极浅灰；危险：余烬红 */
+  --color-primary: #2C3E50;        /* 主色：侧栏、主按钮、标题强调 */
+  --color-primary-dark: #1F2D3A;   /* 主色加深：悬停/按下态 */
+  --color-accent: #EFA47F;         /* 强调：暖色点缀（统计卡、CTA 色块） */
+  --color-accent-deep: #C96F42;    /* 强调加深：悬停/焦点环（满足 AA 文本对比） */
+  --color-secondary: #1ABC9C;      /* 辅助：成功态、辅助点缀 */
+  --color-neutral: #F5F5F5;        /* 中性：页面底色、禁用态 */
+  --color-zebra: #F9F9F9;          /* 表格隔行底色（设计文档 §1） */
+  --color-danger: #D7393B;         /* 危险：删除、错误、403 toast */
+  --color-danger-dark: #B02A2C;    /* 危险加深：悬停态 */
+
+  /* 文本墨色（由主题色推导，非硬编码品牌色） */
+  --text-strong: var(--color-primary);
+  --text-body: #34495E;             /* 正文（primary 同族浅阶） */
+  --text-muted: #7B8FA6;            /* 辅助/面包屑灰色（primary 同族） */
+  --text-on-accent: var(--color-primary); /* 强调色块上的文字（AA 对比） */
+  --text-inverse: #FFFFFF;
+
+  /* 边框与表面 */
+  --border-soft: #E3E8EF;           /* 卡片/表格/输入框描边（primary 同族） */
+  --surface: #FFFFFF;
+  --surface-page: var(--color-neutral);
+
+  /* 状态色（好/警/危，仅用于状态徽标，不作系列色） */
+  --status-ok: var(--color-secondary);
+  --status-warn: #E58B2B;
+  --status-error: var(--color-danger);
+  --status-muted: var(--text-muted);
+
+  /* ---------- 字体（Inter 正文 + Playfair Display 标题；无外链，本地缺失时回退系统字体） ---------- */
+  --font-body: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-display: "Playfair Display", "Georgia", "STSong", serif;
+
+  /* ---------- 排版（基础 16px / 行高 1.5 / 标题 32px 行高 1.2） ---------- */
+  --fs-base: 16px;
+  --fs-lg: 18px;                    /* 主内容 18px */
+  --fs-title: 32px;
+  --fs-h2: 20px;
+  --fs-h3: 16px;
+  --fs-sm: 13px;
+  --fs-xs: 12px;
+  --leading: 1.5;
+  --leading-title: 1.2;
+
+  /* ---------- 版式（侧栏 240px，桌面 12 栅格，仅 PC，无移动端断点 U1） ---------- */
+  --sidebar-width: 240px;
+  --sidebar-collapsed-width: 56px;
+  --topbar-height: 56px;
+  --grid-max: 1280px;
+  --gutter: 16px;
+  --page-padding: 24px;
+
+  /* ---------- 间距（8pt 节奏） ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+
+  /* ---------- 圆角与阴影（卡片 4px / 内边距 16px） ---------- */
+  --radius-card: 4px;
+  --radius-ctl: 4px;
+  --shadow-card: 0 1px 3px rgba(44, 62, 80, 0.12), 0 1px 2px rgba(44, 62, 80, 0.08);
+  --shadow-raised: 0 4px 12px rgba(44, 62, 80, 0.18);
+
+  /* ---------- 动效（侧栏折叠 .2s；prefers-reduced-motion 下有降级） ---------- */
+  --transition-fast: 0.15s ease;
+  --transition-med: 0.2s ease;
+
+  /* ---------- 栅格（12 列桌面栅格） ---------- */
+  --grid-cols: 12;
+}
+
+/* 可访问性：prefers-reduced-motion 时仅保留页面加载所需的最小动效（设计文档 §5） */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0s;
+    --transition-med: 0s;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

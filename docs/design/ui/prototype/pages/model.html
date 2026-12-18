@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page="model">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>模型管理 · 辰光 Agent 平台（静态原型）</title>
+  <link rel="stylesheet" href="../assets/tokens.css" />
+  <link rel="stylesheet" href="../assets/base.css" />
+  <link rel="stylesheet" href="../assets/layout.css" />
+  <link rel="stylesheet" href="../assets/theme.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="logo" aria-hidden="true">辰</span><span class="brand-name">辰光 Agent 平台</span></div>
+      <nav class="menu-root" aria-label="主导航"></nav>
+      <div class="role-switcher">
+        <div class="rs-label">演示角色（权限显隐）</div>
+        <select aria-label="切换演示角色">
+          <option value="admin">admin · 超级用户</option>
+          <option value="operator">operator · 操作员</option>
+          <option value="viewer">viewer · 只读</option>
+        </select>
+        <div class="rs-tip">演示：admin</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="面包屑"></nav>
+        <div class="topbar-right">
+          <button class="sidebar-toggle" type="button" aria-label="折叠侧栏">≡ 折叠</button>
+          <span class="user-chip"><span class="avatar" aria-hidden="true">A</span><span>admin（<span class="role-text">超级用户</span>）</span></span>
+        </div>
+      </header>
+
+      <main id="main" class="content">
+        <header class="page-head">
+          <h1>模型管理</h1>
+          <p class="page-sub">模型与供应商（provider）统一管理 · 权限码 model:*（含供应商接口）· 路由分组 model</p>
+        </header>
+
+        <div class="view-tabs" role="tablist" aria-label="视图切换">
+          <button class="active" data-view="list" role="tab" aria-selected="true">模型列表</button>
+          <button data-view="edit" role="tab" aria-selected="false">新建模型</button>
+          <button data-view="test" role="tab" aria-selected="false">模型测试</button>
+          <button data-view="providers" role="tab" aria-selected="false">供应商管理</button>
+        </div>
+
+        <!-- 视图 1：模型列表 -->
+        <section class="view" id="view-list" aria-label="模型列表">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <div class="search-box">
+                <input id="model-search" type="search" placeholder="搜索模型 / 供应商…" aria-label="搜索模型" />
+                <span class="search-hint">500ms 延迟</span>
+              </div>
+              <select aria-label="能力筛选"><option>全部能力</option><option>function_call</option><option>vision</option><option>long_context</option><option>embedding</option><option>streaming</option></select>
+            </div>
+            <div class="toolbar-right">
+              <button class="btn btn-primary" data-perm="model:*">＋ 新建模型</button>
+              <button class="btn btn-secondary" data-perm="model:*" data-demo-403>测试 403 toast</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>模型</th><th>供应商</th><th>能力</th><th>上下文</th>
+                  <th>状态</th><th>7 日调用</th><th>价格（¥/1K tok）</th><th>默认</th><th aria-label="操作"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-selectable>
+                  <td>gpt-4o-mini</td><td>OpenAI</td>
+                  <td><span class="badge badge-muted">function_call</span> <span class="badge badge-muted">streaming</span></td>
+                  <td>128K</td><td><span class="badge badge-ok">available</span></td>
+                  <td>5,103</td><td>输入 0.21 / 输出 0.84</td>
+                  <td><span class="badge badge-ok">默认</span></td>
+                  <td><div class="row-actions">
+                    <button class="btn btn-secondary btn-sm" data-perm="model:*">编辑</button>
+                    <button class="btn btn-secondary btn-sm" data-perm="model:*">测试</button>
+                    <button class="link-danger" data-perm="model:*" data-confirm="model">删除</button>
+                  </div></td>
+                </tr>
+                <tr data-selectable>
+                  <td>qwen-max</td><td>阿里云</td>
+                  <td><span class="badge badge-muted">long_context</span> <span class="badge badge-muted">function_call</span></td>
+                  <td>32K</td><td><span class="badge badge-ok">available</span></td>
+                  <td>1,104</td><td>输入 0.02 / 输出 0.06</td>
+                  <td><span class="badge badge-muted">—</span></td>
+                  <td><div class="row-actions">
+                    <button class="btn btn-secondary btn-sm" data-perm="model:*">编辑</button>
+                    <button class="btn btn-secondary btn-sm" data-perm="model:*">测试</button>
+                    <button class="link-danger" data-perm="model:*" data-confirm="model">删除</button>
+                  </div></td>
+                </tr>
+                <tr data-selectable>
+                  <td>claude-3-haiku</td><td>Anthropic</td>
+                  <td><span class="badge badge-muted">streaming</span></td>
+                  <td>200K</td><td><span class="badge badge-warn">rate_limited</span></td>
+                  <td>12</td><td>—</td>
+                  <td><span class="badge badge-muted">—</span></td>
+                  <td><div class="row-actions">
+                    <button class="btn btn-secondary btn-sm" data-perm="model:*">编辑</button>
+                    <button class="btn btn-secondary btn-sm" data-perm="model:*">测试</button>
+                    <button class="link-danger" data-perm="model:*" data-confirm="model">删除</button>
+                  </div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <nav class="pagination" aria-label="分页">
+            <span>共 6 条</span>
+            <button aria-label="上一页" disabled>«</button>
+            <button class="active">1</button><button>2</button>
+            <button aria-label="下一页">»</button>
+            <span>10 条/页</span>
+          </nav>
+        </section>
+
+        <!-- 视图 2：新建模型（V1 types/model.ts） -->
+        <section class="view" id="view-edit" hidden aria-label="新建模型">
+          <form class="card" novalidate style="max-width:680px" aria-label="新建模型表单">
+            <div class="card-title">新建模型</div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="field-label" for="md-name">显示名称 <span class="req">*</span></label>
+                <input id="md-name" type="text" value="gpt-4o-mini" data-validate="required" />
+                <div class="field-check" aria-live="polite"></div>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="md-id">modelId <span class="req">*</span></label>
+                <input id="md-id" type="text" value="gpt-4o-mini" data-validate="required" />
+                <div class="field-check" aria-live="polite"></div>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="md-provider">供应商</label>
+                <select id="md-provider"><option selected>OpenAI</option><option>阿里云</option><option>Anthropic</option><option>本地部署</option></select>
+                <div class="field-check" aria-live="polite"></div>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="md-ctx">上下文长度</label>
+                <input id="md-ctx" type="number" value="128000" data-validate="number" />
+                <div class="field-check" aria-live="polite"></div>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="md-in">输入价格（¥/1K tok）</label>
+                <input id="md-in" type="number" step="0.001" value="0.21" data-validate="number" />
+                <div class="field-check" aria-live="polite"></div>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="md-out">输出价格（¥/1K tok）</label>
+                <input id="md-out" type="number" step="0.001" value="0.84" data-validate="number" />
+                <div class="field-check" aria-live="polite"></div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:12px;margin-top:24px">
+              <button type="button" class="btn btn-secondary">取消</button>
+              <button type="submit" class="btn btn-primary" data-perm="model:*">保存模型</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 视图 3：模型测试 -->
+        <section class="view" id="view-test" hidden aria-label="模型测试">
+          <div class="card" style="max-width:640px">
+            <div class="card-title">模型连接测试（Mock）</div>
+            <div class="form-field" style="margin-bottom:12px">
+              <label class="field-label" for="mt-prompt">测试提示词</label>
+              <textarea rows="2" id="mt-prompt">用一句话介绍辰光 Agent 平台</textarea>
+              <div class="field-check" aria-live="polite"></div>
+            </div>
+            <button class="btn btn-primary" data-perm="model:*" data-demo-toast>发起测试</button>
+            <div class="card" style="margin-top:16px;background:var(--color-neutral);box-shadow:none">
+              <strong style="font-size:13px">最近一次结果</strong>
+              <dl class="desc-list" style="margin-top:8px">
+                <dt>模型</dt><dd>gpt-4o-mini</dd>
+                <dt>耗时</dt><dd>1.2s</dd>
+                <dt>Token</dt><dd>input 24 / output 18</dd>
+                <dt>状态</dt><dd><span class="badge badge-ok">连接正常</span></dd>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <!-- 视图 4：供应商管理（provider 走 model:*，PRD V2 §4.2） -->
+        <section class="view" id="view-providers" hidden aria-label="供应商管理">
+          <div class="toolbar">
+            <div class="toolbar-left"><span class="search-hint" style="color:var(--text-muted)">供应商 CRUD 与连接测试共用 model:* 权限码</span></div>
+            <div class="toolbar-right"><button class="btn btn-primary" data-perm="model:*">＋ 新建供应商</button></div>
+          </div>
+          <div class="table-wrap" style="max-height:340px">
+            <table class="data-table">
+              <thead>
+                <tr><th>名称</th><th>类型</th><th>状态</th><th>Endpoint</th><th>模型数</th><th aria-label="操作"></th></tr>
+              </thead>
+              <tbody>
+                <tr data-selectable>
+                  <td>OpenAI</td><td>openai</td><td><span class="badge badge-ok">connected</span></td>
+                  <td>https://api.openai.com/v1</td><td>4</td>
+                  <td><div class="row-actions">
+                    <button class="btn btn-secondary btn-sm" data-perm="model:*">测试连接</button>
+                    <button class="btn btn-secondary btn-sm" data-perm="model:*">编辑</button>
+                    <button class="link-danger" data-perm="model:*" data-confirm="model">删除</button>
+                  </div></td>
+                </tr>
+                <tr data-selectable>
+                  <td>阿里云 DashScope</td><td>aliyun</td><td><span class="badge badge-ok">connected</span></td>
+                  <td>https://dashscope.aliyuncs.com/compatible-mode/v1</td><td>3</td>
+                  <td><div class="row-actions">
+                    <button class="btn btn-secondary btn-sm" data-perm="model:*">测试连接</button>
+                    <button class="btn btn-secondary btn-sm" data-perm="model:*">编辑</button>
+                    <button class="link-danger" data-perm="model:*" data-confirm="model">删除</button>
+                  </div></td>
+                </tr>
+                <tr data-selectable>
+                  <td>本地 vLLM</td><td>local</td><td><span class="badge badge-err">error</span></td>
+                  <td>http://10.20.1.15:8000/v1</td><td>1</td>
+                  <td><div class="row-actions">
+                    <button class="btn btn-secondary btn-sm" data-perm="model:*">测试连接</button>
+                    <button class="link-danger" data-perm="model:*" data-confirm="model">删除</button>
+                  </div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/perm-data.js"></script>
+  <script src="../assets/app-shell.js"></script>
+  <script>
+    document.querySelectorAll(".view-tabs [data-view]").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        document.querySelectorAll(".view-tabs [data-view]").forEach(function (t) { t.classList.remove("active"); t.setAttribute("aria-selected", "false"); });
+        tab.classList.add("active"); tab.setAttribute("aria-selected", "true");
+        document.querySelectorAll(".view").forEach(function (v) { v.hidden = true; });
+        document.getElementById("view-" + tab.dataset.view).hidden = false;
+        CG.applyPermGates();
+      });
+    });
+    CG.wireSearch(document.getElementById("model-search"), function (q) { CG.toast("搜索「" + (q || "（空）") + "」（原型演示）", "success"); });
+    document.querySelectorAll("[data-confirm='model']").forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        CG.confirmDialog({ title: "确认删除该记录？", message: "删除后依赖该项的 Agent 配置将失效。", onConfirm: function () { CG.toast("已删除（原型演示）", "success"); } });
+      });
+    });
+    var b403 = document.querySelector("[data-demo-403]");
+    if (b403) b403.addEventListener("click", function () { CG.cg403Toast(); });
+    document.querySelectorAll("[data-demo-toast]").forEach(function (b) { b.addEventListener("click", function () { CG.toast("测试完成：连接正常（Mock）", "success"); }); });
+    var form = document.querySelector("#view-edit form");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ok = true;
+      form.querySelectorAll("[data-validate]").forEach(function (f) { if (!CG._validateField(f)) ok = false; });
+      if (ok) CG.toast("模型已保存（原型演示）", "success");
+    });
+  </script>
+</body>
+</html>

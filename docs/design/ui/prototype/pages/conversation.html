@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page="conversation">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>对话日志 · 辰光 Agent 平台（静态原型）</title>
+  <link rel="stylesheet" href="../assets/tokens.css" />
+  <link rel="stylesheet" href="../assets/base.css" />
+  <link rel="stylesheet" href="../assets/layout.css" />
+  <link rel="stylesheet" href="../assets/theme.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="logo" aria-hidden="true">辰</span><span class="brand-name">辰光 Agent 平台</span></div>
+      <nav class="menu-root" aria-label="主导航"></nav>
+      <div class="role-switcher">
+        <div class="rs-label">演示角色（权限显隐）</div>
+        <select aria-label="切换演示角色">
+          <option value="admin">admin · 超级用户</option>
+          <option value="operator">operator · 操作员</option>
+          <option value="viewer">viewer · 只读</option>
+        </select>
+        <div class="rs-tip">演示：admin</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="面包屑"></nav>
+        <div class="topbar-right">
+          <button class="sidebar-toggle" type="button" aria-label="折叠侧栏">≡ 折叠</button>
+          <span class="user-chip"><span class="avatar" aria-hidden="true">A</span><span>admin（<span class="role-text">超级用户</span>）</span></span>
+        </div>
+      </header>
+
+      <main id="main" class="content">
+        <header class="page-head">
+          <h1>对话日志</h1>
+          <!-- PRD V2 §5.2/§5.4：对话日志 V2 不新增后端路由，页面走 Mock，菜单仅登录可见（不挂权限码） -->
+          <p class="page-sub">
+            对话日志与详情（Mock 数据）· 本菜单<b>仅登录可见，不挂权限码</b>（PRD V2 §5.2/§5.4），三个演示角色下均可见
+          </p>
+        </header>
+
+        <div class="view-tabs" role="tablist" aria-label="视图切换">
+          <button class="active" data-view="list" role="tab" aria-selected="true">日志列表</button>
+          <button data-view="detail" role="tab" aria-selected="false">对话详情</button>
+        </div>
+
+        <!-- 视图 1：列表（V1 types/conversation.ts 风格） -->
+        <section class="view" id="view-list" aria-label="对话日志列表">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <div class="search-box">
+                <input id="conv-search" type="search" placeholder="搜索会话 ID / Agent / 用户…" aria-label="搜索对话日志" />
+                <span class="search-hint">500ms 延迟</span>
+              </div>
+              <select aria-label="Agent 筛选"><option>全部 Agent</option><option>客服助手 · 售前</option><option>合同分析 Agent</option></select>
+              <input type="date" aria-label="开始日期" value="2026-12-10" style="border:1px solid var(--border-soft);border-radius:var(--radius-ctl);padding:6px 8px" />
+              <span class="search-hint">至</span>
+              <input type="date" aria-label="结束日期" value="2026-12-17" style="border:1px solid var(--border-soft);border-radius:var(--radius-ctl);padding:6px 8px" />
+            </div>
+            <div class="toolbar-right">
+              <button class="btn btn-secondary">导出 CSV（Mock）</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>会话 ID</th><th>时间</th><th>Agent</th><th>用户</th><th>轮次</th><th>总耗时</th><th>Token（入/出）</th><th>满意度</th><th>结果</th></tr>
+              </thead>
+              <tbody>
+                <tr data-selectable>
+                  <td>conv_9f2e</td><td>2026-12-17 09:41</td><td>客服助手 · 售前</td><td>user_201</td>
+                  <td>6</td><td>18.4s</td><td>1,204 / 863</td><td>4.8</td>
+                  <td><span class="badge badge-ok">完成</span></td>
+                </tr>
+                <tr data-selectable>
+                  <td>conv_7ab1</td><td>2026-12-17 09:37</td><td>客服助手 · 售前</td><td>user_118</td>
+                  <td>3</td><td>6.3s</td><td>512 / 220</td><td>5.0</td>
+                  <td><span class="badge badge-ok">完成</span></td>
+                </tr>
+                <tr data-selectable>
+                  <td>conv_4d0c</td><td>2026-12-16 22:03</td><td>工单流转（测试）</td><td>internal_07</td>
+                  <td>2</td><td>24.1s</td><td>2,301 / 1,094</td><td>—</td>
+                  <td><span class="badge badge-err">超时中断</span></td>
+                </tr>
+                <tr data-selectable>
+                  <td>conv_1c88</td><td>2026-12-16 14:29</td><td>合同分析 Agent</td><td>internal_03</td>
+                  <td>1</td><td>9.8s</td><td>3,400 / 412</td><td>—</td>
+                  <td><span class="badge badge-warn">部分失败</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <nav class="pagination" aria-label="分页">
+            <span>共 1,284 条（Mock）</span>
+            <button aria-label="上一页" disabled>«</button>
+            <button class="active">1</button><button>2</button><button>3</button><button>…</button>
+            <button aria-label="下一页">»</button>
+            <span>20 条/页</span>
+          </nav>
+        </section>
+
+        <!-- 视图 2：详情（轮次时间线 + RAG 命中 + 工具调用） -->
+        <section class="view" id="view-detail" hidden aria-label="对话详情">
+          <div class="grid-12">
+            <section class="card col-8" aria-label="对话轮次">
+              <div class="card-title">会话 conv_9f2e · 客服助手 · 售前（6 轮）</div>
+              <div class="timeline">
+                <div class="tl-item">
+                  <div class="tl-time">09:41:02 · 用户 user_201</div>
+                  <div class="tl-title">第 1 轮</div>
+                  <div class="tl-desc">「退货怎么办理？」→ Agent：您好，7 天内支持无理由退货…（RAG 命中：退换货政策 §3.2 · score 0.91）</div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-time">09:41:20 · 用户</div>
+                  <div class="tl-title">第 2 轮</div>
+                  <div class="tl-desc">「订单还没发货能直接退吗？」→ 调用工具 订单查询（ERP） · 200 · 392ms → Agent：订单 SO-…-0091 尚未发货，可直接退款…</div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-time">09:41:58 · 用户</div>
+                  <div class="tl-title">第 3 轮（末轮）</div>
+                  <div class="tl-desc">「好的谢谢」→ Agent：不客气，退款预计 1-3 个工作日到账。会话完成，满意度 4.8/5</div>
+                </div>
+              </div>
+            </section>
+
+            <section class="card col-4" aria-label="会话指标">
+              <div class="card-title">指标</div>
+              <dl class="desc-list">
+                <dt>总 Token</dt><dd>入 1,204 / 出 863</dd>
+                <dt>总耗时 / 轮均</dt><dd>18.4s / 3.1s</dd>
+                <dt>工具调用</dt><dd>1 次 · 全部成功</dd>
+                <dt>RAG 命中</dt><dd>2 次 · 最高 0.91</dd>
+                <dt>成本</dt><dd>¥0.86</dd>
+                <dt>满意度</dt><dd>4.8 / 5</dd>
+              </dl>
+              <div class="chart-placeholder" style="min-height:120px;margin-top:12px">
+                <span class="cp-icon">▁▂▅▃▂</span>各轮延迟折线（占位）
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/perm-data.js"></script>
+  <script src="../assets/app-shell.js"></script>
+  <script>
+    document.querySelectorAll(".view-tabs [data-view]").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        document.querySelectorAll(".view-tabs [data-view]").forEach(function (t) { t.classList.remove("active"); t.setAttribute("aria-selected", "false"); });
+        tab.classList.add("active"); tab.setAttribute("aria-selected", "true");
+        document.querySelectorAll(".view").forEach(function (v) { v.hidden = true; });
+        document.getElementById("view-" + tab.dataset.view).hidden = false;
+      });
+    });
+    CG.wireSearch(document.getElementById("conv-search"), function (q) { CG.toast("搜索「" + (q || "（空）") + "」（Mock，原型演示）", "success"); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page="login">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>登录 · 辰光 Agent 平台（静态原型）</title>
+  <!-- Task 3 Step 1：统一引入共享设计系统样式 -->
+  <link rel="stylesheet" href="../assets/tokens.css" />
+  <link rel="stylesheet" href="../assets/base.css" />
+  <link rel="stylesheet" href="../assets/layout.css" />
+  <link rel="stylesheet" href="../assets/theme.css" />
+</head>
+<body class="no-shell">
+  <div class="auth-page">
+    <main class="auth-card" aria-labelledby="login-title">
+      <header>
+        <h1 id="login-title" style="font-size:24px;text-align:center;margin-bottom:4px">辰光 Agent 平台</h1>
+        <p class="page-sub" style="text-align:center;color:var(--text-muted);font-size:13px;margin-bottom:24px">
+          企业级智能 Agent 管理平台 · 静态原型
+        </p>
+      </header>
+
+      <form id="login-form" novalidate>
+        <div class="form-field" style="margin-bottom:12px">
+          <label class="field-label" for="f-username">账号 <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-username" name="username" type="text" placeholder="请输入账号" data-validate="required" autocomplete="username" />
+          <div class="field-check" aria-live="polite"></div>
+        </div>
+
+        <div class="form-field" style="margin-bottom:12px">
+          <label class="field-label" for="f-password">密码 <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-password" name="password" type="password" placeholder="请输入密码" data-validate="required" autocomplete="current-password" />
+          <div class="field-check" aria-live="polite"></div>
+        </div>
+
+        <!-- 验证码输入区（登录页：账号密码 + 验证码） -->
+        <div class="form-field" style="margin-bottom:16px">
+          <label class="field-label" for="f-captcha">验证码 <span class="req" aria-hidden="true">*</span></label>
+          <div class="captcha-row">
+            <input id="f-captcha" class="captcha-input" name="captcha" type="text" placeholder="输入右侧验证码" data-validate="required" autocomplete="off" maxlength="4" />
+            <div class="captcha-box" id="captcha-img" aria-label="验证码图片（占位）" role="img">A3F7</div>
+          </div>
+          <div class="field-check" aria-live="polite"></div>
+        </div>
+
+        <!-- 错误提示：弹窗/表单场景居中显示（设计系统 §1 组件） -->
+        <p class="form-error-center" id="login-error" role="alert" hidden>用户名或密码错误，请重试</p>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">登 录</button>
+        <p style="text-align:center;font-size:12px;color:var(--text-muted);margin-top:12px">
+          演示账号 admin / 123456（原型模拟，无真实鉴权）
+        </p>
+      </form>
+    </main>
+  </div>
+
+  <script src="../assets/perm-data.js"></script>
+  <script src="../assets/app-shell.js"></script>
+  <script>
+    /* 登录页交互：blur 校验 + 验证码 + 错误提示居中（Task 3 验收：表单交互符合设计系统） */
+    (function () {
+      "use strict";
+      var form = document.getElementById("login-form");
+      var errBox = document.getElementById("login-error");
+      var cap = document.getElementById("captcha-img");
+      var glyphs = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+
+      function repaintCaptcha() {
+        var s = "";
+        for (var i = 0; i < 4; i++) s += glyphs.charAt(Math.floor(Math.random() * glyphs.length));
+        cap.textContent = s;
+      }
+      repaintCaptcha();
+      cap.addEventListener("click", repaintCaptcha);
+
+      /* blur 校验（CG.wireBlurValidate 自动绑定 [data-validate]） */
+      document.addEventListener("DOMContentLoaded", function () {
+        if (window.CG) CG.wireBlurValidate();
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        errBox.hidden = true;
+        var ok = true;
+        var fields = form.querySelectorAll("[data-validate]");
+        for (var i = 0; i < fields.length; i++) {
+          if (!CG._validateField(fields[i])) ok = false;
+        }
+        if (!ok) {
+          errBox.textContent = "请修正表单中的错误后重试";
+          errBox.hidden = false;
+          return;
+        }
+        /* 原型：模拟提交成功（无后端） */
+        errBox.textContent = "登录成功（原型演示）→ 进入工作台";
+        errBox.style.color = "var(--color-secondary)";
+        errBox.hidden = false;
+        setTimeout(function () {
+          location.href = "dashboard.html";
+        }, 900);
+      });
+    })();
+  </script>
+</body>
+</html>

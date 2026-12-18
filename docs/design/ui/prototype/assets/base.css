@@ -1,0 +1,128 @@
+/* ============================================================
+ * base.css — 重置 + 基础排版（全部颜色/字体/间距引用 tokens.css 变量）
+ * ============================================================ */
+
+/* ---------- Reset（轻量） ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- 基础排版 ---------- */
+html {
+  font-size: var(--fs-base);
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--leading);
+  color: var(--text-body);
+  background: var(--surface-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 标题采用 Playfair Display（serif），32px + 1.2 行高（设计文档 §1 排版） */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  color: var(--text-strong);
+  line-height: var(--leading-title);
+}
+
+h1 {
+  font-size: var(--fs-title);
+}
+
+h2 {
+  font-size: var(--fs-h2);
+}
+
+h3 {
+  font-size: var(--fs-h3);
+  font-family: var(--font-body); /* 区块小标题用无衬线，层级清晰 */
+}
+
+/* 主内容 18px（设计文档 §1 排版） */
+.prose {
+  font-size: var(--fs-lg);
+}
+
+code,
+pre {
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: var(--fs-sm);
+}
+
+/* ---------- 可访问性 ---------- */
+:focus-visible {
+  outline: 2px solid var(--color-accent-deep);
+  outline-offset: 2px;
+}
+
+/* 语义化跳转（屏幕阅读器友好） */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--color-primary);
+  color: var(--text-inverse);
+  padding: var(--sp-2) var(--sp-4);
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: var(--sp-4);
+}
+
+/* 页面通用标题行（面包屑在顶栏，此处为页面级 h1 + 副文案） */
+.page-head {
+  margin-bottom: var(--sp-5);
+}
+
+.page-head h1 {
+  font-size: 24px;
+  margin-bottom: var(--sp-1);
+}
+
+.page-head .page-sub {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}

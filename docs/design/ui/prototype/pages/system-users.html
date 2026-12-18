@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page="system-users">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>用户管理 · 辰光 Agent 平台（静态原型）</title>
+  <link rel="stylesheet" href="../assets/tokens.css" />
+  <link rel="stylesheet" href="../assets/base.css" />
+  <link rel="stylesheet" href="../assets/layout.css" />
+  <link rel="stylesheet" href="../assets/theme.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="logo" aria-hidden="true">辰</span><span class="brand-name">辰光 Agent 平台</span></div>
+      <nav class="menu-root" aria-label="主导航"></nav>
+      <div class="role-switcher">
+        <div class="rs-label">演示角色（权限显隐）</div>
+        <select aria-label="切换演示角色">
+          <option value="admin">admin · 超级用户</option>
+          <option value="operator">operator · 操作员</option>
+          <option value="viewer">viewer · 只读</option>
+        </select>
+        <div class="rs-tip">演示：admin</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="面包屑"></nav>
+        <div class="topbar-right">
+          <button class="sidebar-toggle" type="button" aria-label="折叠侧栏">≡ 折叠</button>
+          <span class="user-chip"><span class="avatar" aria-hidden="true">A</span><span>admin（<span class="role-text">超级用户</span>）</span></span>
+        </div>
+      </header>
+
+      <main id="main" class="content">
+        <header class="page-head">
+          <h1>用户管理</h1>
+          <!-- PRD V2 §4.2 细粒度码：list 看列表，create 建用户，update 改资料，delete 删用户，role:assign 分配角色 -->
+          <p class="page-sub">
+            权限码：用户列表 <code>user:list</code> · 新建 <code>user:create</code> · 编辑 <code>user:update</code> ·
+            删除 <code>user:delete</code> · 分配角色 <code>role:assign</code>（viewer 下"新建用户"不显示，对齐验收用例 3）
+          </p>
+        </header>
+
+        <div class="view-tabs" role="tablist" aria-label="视图切换">
+          <button class="active" data-view="list" role="tab" aria-selected="true">用户列表</button>
+          <button data-view="create" role="tab" aria-selected="false">新建用户</button>
+          <button data-view="assign" role="tab" aria-selected="false">分配角色</button>
+        </div>
+
+        <!-- 视图 1：列表（V1 types/system.ts User） -->
+        <section class="view" id="view-list" aria-label="用户列表">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <div class="search-box">
+                <input id="user-search" type="search" placeholder="搜索用户名 / 邮箱…" aria-label="搜索用户" />
+                <span class="search-hint">500ms 延迟</span>
+              </div>
+            </div>
+            <div class="toolbar-right">
+              <button class="btn btn-primary" data-perm="user:create">＋ 新建用户</button>
+              <button class="btn btn-secondary" data-perm="user:create" data-demo-403>测试 403 toast</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>用户名</th><th>姓名 / 邮箱</th><th>角色</th><th>状态</th>
+                  <th>最近登录</th><th>创建时间</th><th aria-label="操作"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-selectable>
+                  <td>admin</td><td>管理员 / admin@chenguang.cn</td>
+                  <td><span class="badge badge-ok">超级用户</span></td>
+                  <td><span class="badge badge-ok">active</span></td>
+                  <td>2026-12-17 09:12</td><td>2026-11-02</td>
+                  <td><div class="row-actions">
+                    <button class="btn btn-secondary btn-sm" data-perm="user:update">编辑</button>
+                    <button class="btn btn-secondary btn-sm" data-perm="role:assign">分配角色</button>
+                    <button class="link-danger" data-perm="user:delete" data-confirm="user">删除</button>
+                  </div></td>
+                </tr>
+                <tr data-selectable>
+                  <td>ops_wang</td><td>王工 / wang@chenguang.cn</td>
+                  <td><span class="badge badge-muted">operator</span></td>
+                  <td><span class="badge badge-ok">active</span></td>
+                  <td>2026-12-16 18:40</td><td>2026-11-10</td>
+                  <td><div class="row-actions">
+                    <button class="btn btn-secondary btn-sm" data-perm="user:update">编辑</button>
+                    <button class="btn btn-secondary btn-sm" data-perm="role:assign">分配角色</button>
+                    <button class="link-danger" data-perm="user:delete" data-confirm="user">删除</button>
+                  </div></td>
+                </tr>
+                <tr data-selectable>
+                  <td>reader_li</td><td>李读 / li@chenguang.cn</td>
+                  <td><span class="badge badge-muted">viewer</span></td>
+                  <td><span class="badge badge-warn">disabled</span></td>
+                  <td>2026-12-08 10:02</td><td>2026-11-12</td>
+                  <td><div class="row-actions">
+                    <button class="btn btn-secondary btn-sm" data-perm="user:update">编辑</button>
+                    <button class="btn btn-secondary btn-sm" data-perm="role:assign">分配角色</button>
+                    <button class="link-danger" data-perm="user:delete" data-confirm="user">删除</button>
+                  </div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <nav class="pagination" aria-label="分页">
+            <span>共 8 条</span>
+            <button aria-label="上一页" disabled>«</button>
+            <button class="active">1</button>
+            <button aria-label="下一页">»</button>
+            <span>10 条/页</span>
+          </nav>
+
+          <!-- 验收用例 3 演示区：viewer 登录时"新建用户"按钮不显示，直调 POST /users 得 403 + toast -->
+          <div class="deny-demo" role="note">
+            <strong>验收用例 3 演示（viewer）：</strong>切换左下角角色为 viewer 后，"＋ 新建用户"按钮消失（隐藏而非置灰）；
+            模拟直调 <code>POST /api/v1/users</code> 将得到 403，全局 toast「无权限执行该操作」：
+            <button class="btn btn-secondary btn-sm" style="margin-left:8px" id="sim-403-user">模拟 403 请求</button>
+          </div>
+        </section>
+
+        <!-- 视图 2：新建用户 -->
+        <section class="view" id="view-create" hidden aria-label="新建用户">
+          <form class="card" novalidate style="max-width:640px" aria-label="新建用户表单">
+            <div class="card-title">新建用户（POST /api/v1/users · user:create）</div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="field-label" for="nu-username">用户名 <span class="req">*</span></label>
+                <input id="nu-username" type="text" value="ops_zhang" data-validate="required" />
+                <div class="field-check" aria-live="polite"></div>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="nu-name">姓名</label>
+                <input id="nu-name" type="text" value="张工" />
+                <div class="field-check" aria-live="polite"></div>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="nu-email">邮箱 <span class="req">*</span></label>
+                <input id="nu-email" type="email" value="zhang@chenguang.cn" data-validate="email" />
+                <div class="field-check" aria-live="polite"></div>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="nu-pwd">初始密码 <span class="req">*</span></label>
+                <input id="nu-pwd" type="password" value="Chenguang@1" data-validate="required" autocomplete="new-password" />
+                <div class="field-check" aria-live="polite"></div>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="nu-role">角色</label>
+                <select id="nu-role"><option>operator</option><option>viewer</option><option>— 稍后分配 —</option></select>
+                <div class="field-check" aria-live="polite"></div>
+              </div>
+              <div class="form-field">
+                <label class="field-label">状态</label>
+                <label class="switch" style="margin-top:4px"><input type="checkbox" checked /><span class="switch-track"></span></label>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:12px;margin-top:24px">
+              <button type="button" class="btn btn-secondary">取消</button>
+              <button type="submit" class="btn btn-primary" data-perm="user:create">创建用户</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 视图 3：分配角色（PUT /{id}/roles · role:assign） -->
+        <section class="view" id="view-assign" hidden aria-label="分配角色">
+          <div class="card" style="max-width:560px">
+            <div class="card-title">为「ops_wang」分配角色（PUT /api/v1/users/{id}/roles · role:assign）</div>
+            <div class="form-field">
+              <label class="field-label">角色（可多选）</label>
+              <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
+                <label><input type="checkbox" checked /> operator（业务通配 + 系统细粒度，无删除）</label>
+                <label><input type="checkbox" /> viewer（只读）</label>
+                <label><input type="checkbox" /> admin（需超级用户授权）</label>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:12px;margin-top:20px">
+              <button class="btn btn-secondary">取消</button>
+              <button class="btn btn-primary" data-perm="role:assign" data-demo-toast>保存分配</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/perm-data.js"></script>
+  <script src="../assets/app-shell.js"></script>
+  <script>
+    document.querySelectorAll(".view-tabs [data-view]").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        document.querySelectorAll(".view-tabs [data-view]").forEach(function (t) { t.classList.remove("active"); t.setAttribute("aria-selected", "false"); });
+        tab.classList.add("active"); tab.setAttribute("aria-selected", "true");
+        document.querySelectorAll(".view").forEach(function (v) { v.hidden = true; });
+        document.getElementById("view-" + tab.dataset.view).hidden = false;
+        CG.applyPermGates();
+      });
+    });
+    CG.wireSearch(document.getElementById("user-search"), function (q) { CG.toast("搜索「" + (q || "（空）") + "」（原型演示）", "success"); });
+    document.querySelectorAll("[data-confirm='user']").forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        CG.confirmDialog({ title: "确认删除该用户？", message: "该用户的所有登录态将立即失效。", onConfirm: function () { CG.toast("已删除（原型演示）", "success"); } });
+      });
+    });
+    var b403 = document.querySelector("[data-demo-403]");
+    if (b403) b403.addEventListener("click", function () { CG.cg403Toast(); });
+    document.getElementById("sim-403-user").addEventListener("click", function () { CG.cg403Toast(); });
+    document.querySelectorAll("[data-demo-toast]").forEach(function (b) { b.addEventListener("click", function () { CG.toast("角色已保存（原型演示）", "success"); }); });
+    var form = document.querySelector("#view-create form");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ok = true;
+      form.querySelectorAll("[data-validate]").forEach(function (f) { if (!CG._validateField(f)) ok = false; });
+      if (ok) CG.toast("用户已创建（原型演示）", "success");
+    });
+  </script>
+</body>
+</html>

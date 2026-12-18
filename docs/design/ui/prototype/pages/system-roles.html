@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page="system-roles">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>角色管理 · 辰光 Agent 平台（静态原型）</title>
+  <link rel="stylesheet" href="../assets/tokens.css" />
+  <link rel="stylesheet" href="../assets/base.css" />
+  <link rel="stylesheet" href="../assets/layout.css" />
+  <link rel="stylesheet" href="../assets/theme.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="logo" aria-hidden="true">辰</span><span class="brand-name">辰光 Agent 平台</span></div>
+      <nav class="menu-root" aria-label="主导航"></nav>
+      <div class="role-switcher">
+        <div class="rs-label">演示角色（权限显隐）</div>
+        <select aria-label="切换演示角色">
+          <option value="admin">admin · 超级用户</option>
+          <option value="operator">operator · 操作员</option>
+          <option value="viewer">viewer · 只读</option>
+        </select>
+        <div class="rs-tip">演示：admin</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="面包屑"></nav>
+        <div class="topbar-right">
+          <button class="sidebar-toggle" type="button" aria-label="折叠侧栏">≡ 折叠</button>
+          <span class="user-chip"><span class="avatar" aria-hidden="true">A</span><span>admin（<span class="role-text">超级用户</span>）</span></span>
+        </div>
+      </header>
+
+      <main id="main" class="content">
+        <header class="page-head">
+          <h1>角色管理</h1>
+          <!-- PRD V2 §4.2：GET role:list / POST role:create / PUT role:update / DELETE role:delete / PUT {id}/permissions role:assign -->
+          <p class="page-sub">
+            权限码：列表 <code>role:list</code> · 新建 <code>role:create</code> · 编辑 <code>role:update</code> ·
+            删除 <code>role:delete</code> · 分配权限 <code>role:assign</code>
+          </p>
+        </header>
+
+        <div class="view-tabs" role="tablist" aria-label="视图切换">
+          <button class="active" data-view="list" role="tab" aria-selected="true">角色列表</button>
+          <button data-view="edit" role="tab" aria-selected="false">新建 / 编辑</button>
+          <button data-view="assign" role="tab" aria-selected="false">分配权限</button>
+        </div>
+
+        <!-- 视图 1：列表（V1 types/system.ts Role） -->
+        <section class="view" id="view-list" aria-label="角色列表">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <div class="search-box">
+                <input id="role-search" type="search" placeholder="搜索角色名称…" aria-label="搜索角色" />
+                <span class="search-hint">500ms 延迟</span>
+              </div>
+            </div>
+            <div class="toolbar-right">
+              <button class="btn btn-primary" data-perm="role:create">＋ 新建角色</button>
+              <button class="btn btn-secondary" data-perm="role:create" data-demo-403>测试 403 toast</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th>角色</th><th>说明</th><th>权限码数</th><th>用户数</th><th>系统角色</th><th>更新时间</th><th aria-label="操作"></th></tr>
+              </thead>
+              <tbody>
+                <tr data-selectable>
+                  <td>operator</td><td>业务操作员：全业务模块 + 系统细粒度（无删除）</td>
+                  <td>17</td><td>3</td><td><span class="badge badge-muted">否</span></td><td>2026-12-10 15:22</td>
+                  <td><div class="row-actions">
+                    <button class="btn btn-secondary btn-sm" data-perm="role:update">编辑</button>
+                    <button class="btn btn-secondary btn-sm" data-perm="role:assign">分配权限</button>
+                    <button class="link-danger" data-perm="role:delete" data-confirm="role">删除</button>
+                  </div></td>
+                </tr>
+                <tr data-selectable>
+                  <td>viewer</td><td>只读：user/role/permission 三个 list 码（演示"能看不能建"）</td>
+                  <td>3</td><td>2</td><td><span class="badge badge-muted">否</span></td><td>2026-12-10 15:25</td>
+                  <td><div class="row-actions">
+                    <button class="btn btn-secondary btn-sm" data-perm="role:update">编辑</button>
+                    <button class="btn btn-secondary btn-sm" data-perm="role:assign">分配权限</button>
+                    <button class="link-danger" data-perm="role:delete" data-confirm="role">删除</button>
+                  </div></td>
+                </tr>
+                <tr data-selectable>
+                  <td>system</td><td>系统内置角色（不可删除）</td>
+                  <td>12</td><td>1</td><td><span class="badge badge-ok">是</span></td><td>2026-11-02 10:00</td>
+                  <td><div class="row-actions">
+                    <button class="btn btn-secondary btn-sm" data-perm="role:update">编辑</button>
+                    <button class="btn btn-secondary btn-sm" data-perm="role:assign">分配权限</button>
+                  </div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <nav class="pagination" aria-label="分页">
+            <span>共 4 条</span>
+            <button aria-label="上一页" disabled>«</button>
+            <button class="active">1</button>
+            <button aria-label="下一页">»</button>
+            <span>10 条/页</span>
+          </nav>
+
+          <div class="deny-demo" role="note">
+            <strong>operator 演示（PRD V2 §六.4）：</strong>operator 持有 <code>role:update</code> 但不持有
+            <code>role:delete</code>，切换到 operator 角色后"删除"按钮消失——"能操作业务、不能删用户/角色"。
+          </div>
+        </section>
+
+        <!-- 视图 2：新建/编辑 -->
+        <section class="view" id="view-edit" hidden aria-label="角色新建与编辑">
+          <form class="card" novalidate style="max-width:640px" aria-label="角色编辑表单">
+            <div class="card-title">新建 / 编辑角色（POST · role:create / PUT · role:update）</div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="field-label" for="rl-name">角色标识 <span class="req">*</span></label>
+                <input id="rl-name" type="text" value="auditor" data-validate="required" />
+                <div class="field-check" aria-live="polite"></div>
+              </div>
+              <div class="form-field">
+                <label class="field-label">显示名称</label>
+                <input type="text" value="审计员" />
+                <div class="field-check" aria-live="polite"></div>
+              </div>
+              <div class="form-field span-2">
+                <label class="field-label" for="rl-desc">说明</label>
+                <textarea rows="2" id="rl-desc">只读业务模块 + 查看系统数据</textarea>
+                <div class="field-check" aria-live="polite"></div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:12px;margin-top:24px">
+              <button type="button" class="btn btn-secondary">取消</button>
+              <button type="submit" class="btn btn-primary" data-perm="role:update">保存角色</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 视图 3：分配权限（PUT /{role_id}/permissions · role:assign） -->
+        <section class="view" id="view-assign" hidden aria-label="角色分配权限">
+          <div class="card" style="max-width:640px">
+            <div class="card-title">为「auditor」分配权限（PUT /api/v1/roles/{id}/permissions · role:assign）</div>
+            <div class="table-wrap" style="max-height:360px">
+              <table class="data-table">
+                <thead><tr><th>模块</th><th>权限码</th><th>说明</th><th>授予</th></tr></thead>
+                <tbody>
+                  <tr><td>agent</td><td>agent:*</td><td>Agent 模块全操作</td>
+                    <td><label class="switch"><input type="checkbox" checked /><span class="switch-track"></span></label></td></tr>
+                  <tr><td>model</td><td>model:*</td><td>模型与供应商全操作</td>
+                    <td><label class="switch"><input type="checkbox" /><span class="switch-track"></span></label></td></tr>
+                  <tr><td>user</td><td>user:list</td><td>查看用户</td>
+                    <td><label class="switch"><input type="checkbox" checked /><span class="switch-track"></span></label></td></tr>
+                  <tr><td>user</td><td>user:create</td><td>新建用户</td>
+                    <td><label class="switch"><input type="checkbox" /><span class="switch-track"></span></label></td></tr>
+                  <tr><td>user</td><td>user:delete</td><td>删除用户</td>
+                    <td><label class="switch"><input type="checkbox" /><span class="switch-track"></span></label></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:12px;margin-top:20px">
+              <button class="btn btn-secondary">取消</button>
+              <button class="btn btn-primary" data-perm="role:assign" data-demo-toast>保存授权（变更即时生效，无需重登）</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/perm-data.js"></script>
+  <script src="../assets/app-shell.js"></script>
+  <script>
+    document.querySelectorAll(".view-tabs [data-view]").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        document.querySelectorAll(".view-tabs [data-view]").forEach(function (t) { t.classList.remove("active"); t.setAttribute("aria-selected", "false"); });
+        tab.classList.add("active"); tab.setAttribute("aria-selected", "true");
+        document.querySelectorAll(".view").forEach(function (v) { v.hidden = true; });
+        document.getElementById("view-" + tab.dataset.view).hidden = false;
+        CG.applyPermGates();
+      });
+    });
+    CG.wireSearch(document.getElementById("role-search"), function (q) { CG.toast("搜索「" + (q || "（空）") + "」（原型演示）", "success"); });
+    document.querySelectorAll("[data-confirm='role']").forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        CG.confirmDialog({ title: "确认删除该角色？", message: "该角色下用户（3 人）将失去对应权限码，直至重新分配角色。", onConfirm: function () { CG.toast("已删除（原型演示）", "success"); } });
+      });
+    });
+    var b403 = document.querySelector("[data-demo-403]");
+    if (b403) b403.addEventListener("click", function () { CG.cg403Toast(); });
+    document.querySelectorAll("[data-demo-toast]").forEach(function (b) { b.addEventListener("click", function () { CG.toast("授权已保存：下一次请求即生效（原型演示）", "success"); }); });
+    var form = document.querySelector("#view-edit form");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ok = true;
+      form.querySelectorAll("[data-validate]").forEach(function (f) { if (!CG._validateField(f)) ok = false; });
+      if (ok) CG.toast("角色已保存（原型演示）", "success");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page="prompt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prompt 管理 · 辰光 Agent 平台（静态原型）</title>
+  <link rel="stylesheet" href="../assets/tokens.css" />
+  <link rel="stylesheet" href="../assets/base.css" />
+  <link rel="stylesheet" href="../assets/layout.css" />
+  <link rel="stylesheet" href="../assets/theme.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="logo" aria-hidden="true">辰</span><span class="brand-name">辰光 Agent 平台</span></div>
+      <nav class="menu-root" aria-label="主导航"></nav>
+      <div class="role-switcher">
+        <div class="rs-label">演示角色（权限显隐）</div>
+        <select aria-label="切换演示角色">
+          <option value="admin">admin · 超级用户</option>
+          <option value="operator">operator · 操作员</option>
+          <option value="viewer">viewer · 只读</option>
+        </select>
+        <div class="rs-tip">演示：admin</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <nav class="breadcrumb" aria-label="面包屑"></nav>
+        <div class="topbar-right">
+          <button class="sidebar-toggle" type="button" aria-label="折叠侧栏">≡ 折叠</button>
+          <span class="user-chip"><span class="avatar" aria-hidden="true">A</span><span>admin（<span class="role-text">超级用户</span>）</span></span>
+        </div>
+      </header>
+
+      <main id="main" class="content">
+        <header class="page-head">
+          <h1>Prompt 管理</h1>
+          <p class="page-sub">模板 CRUD、发布、版本与回滚 · 权限码 prompt:* · 路由分组 prompt</p>
+        </header>
+
+        <div class="view-tabs" role="tablist" aria-label="视图切换">
+          <button class="active" data-view="list" role="tab" aria-selected="true">列表</button>
+          <button data-view="edit" role="tab" aria-selected="false">编辑</button>
+          <button data-view="versions" role="tab" aria-selected="false">版本 / 回滚</button>
+        </div>
+
+        <!-- 视图 1：列表（V1 types/prompt.ts） -->
+        <section class="view" id="view-list" aria-label="Prompt 列表">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <div class="search-box">
+                <input id="prompt-search" type="search" placeholder="搜索模板名称 / 标签…" aria-label="搜索 Prompt" />
+                <span class="search-hint">500ms 延迟</span>
+              </div>
+              <select aria-label="状态筛选"><option>全部状态</option><option>draft</option><option>published</option></select>
+            </div>
+            <div class="toolbar-right">
+              <button class="btn btn-primary" data-perm="prompt:*">＋ 新建 Prompt</button>
+              <button class="btn btn-secondary" data-perm="prompt:*" data-demo-403>测试 403 toast</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>名称</th><th>分类 / 标签</th><th>状态</th><th>版本</th>
+                  <th>使用次数</th><th>关联 Agent</th><th>更新人 / 时间</th><th aria-label="操作"></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-selectable>
+                  <td>客服通用模板</td><td>客服 / <span class="badge badge-muted">faq</span> <span class="badge badge-muted">tone:friendly</span></td>
+                  <td><span class="badge badge-ok">published</span></td><td>v3</td>
+                  <td>1,204</td><td>2</td><td>admin · 2026-12-15</td>
+                  <td><div class="row-actions">
+                    <button class="btn btn-secondary btn-sm" data-perm="prompt:*">编辑</button>
+                    <button class="btn btn-secondary btn-sm" data-perm="prompt:*">发布</button>
+                    <button class="link-danger" data-perm="prompt:*" data-confirm="prompt">删除</button>
+                  </div></td>
+                </tr>
+                <tr data-selectable>
+                  <td>合同要素抽取</td><td>分析 / <span class="badge badge-muted">legal</span></td>
+                  <td><span class="badge badge-warn">draft</span></td><td>v1</td>
+                  <td>86</td><td>1</td><td>ops · 2026-12-10</td>
+                  <td><div class="row-actions">
+                    <button class="btn btn-secondary btn-sm" data-perm="prompt:*">编辑</button>
+                    <button class="btn btn-secondary btn-sm" data-perm="prompt:*">发布</button>
+                    <button class="link-danger" data-perm="prompt:*" data-confirm="prompt">删除</button>
+                  </div></td>
+                </tr>
+                <tr data-selectable>
+                  <td>营销文案（节日）</td><td>创作 / <span class="badge badge-muted">marketing</span></td>
+                  <td><span class="badge badge-ok">published</span></td><td>v2</td>
+                  <td>540</td><td>1</td><td>admin · 2026-11-30</td>
+                  <td><div class="row-actions">
+                    <button class="btn btn-secondary btn-sm" data-perm="prompt:*">编辑</button>
+                    <button class="btn btn-secondary btn-sm" data-perm="prompt:*">发布</button>
+                    <button class="link-danger" data-perm="prompt:*" data-confirm="prompt">删除</button>
+                  </div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <nav class="pagination" aria-label="分页">
+            <span>共 9 条</span>
+            <button aria-label="上一页" disabled>«</button>
+            <button class="active">1</button>
+            <button aria-label="下一页">»</button>
+            <span>10 条/页</span>
+          </nav>
+        </section>
+
+        <!-- 视图 2：编辑（content + 变量 PromptVariable） -->
+        <section class="view" id="view-edit" hidden aria-label="编辑 Prompt">
+          <form class="card" novalidate style="max-width:760px" aria-label="Prompt 编辑表单">
+            <div class="card-title">编辑「客服通用模板」</div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label class="field-label" for="pr-name">名称 <span class="req">*</span></label>
+                <input id="pr-name" type="text" value="客服通用模板" data-validate="required" />
+                <div class="field-check" aria-live="polite"></div>
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="pr-cat">分类</label>
+                <input id="pr-cat" type="text" value="客服" />
+                <div class="field-check" aria-live="polite"></div>
+              </div>
+              <div class="form-field span-2">
+                <label class="field-label">标签（逗号分隔）</label>
+                <input type="text" value="faq, tone:friendly" />
+                <div class="field-check" aria-live="polite"></div>
+              </div>
+            </div>
+            <div class="form-field" style="margin-top:12px">
+              <label class="field-label" for="pr-content">模板内容（支持 {{变量}}） <span class="req">*</span></label>
+              <textarea rows="4" id="pr-content" data-validate="required">你是{{company}}的{{role}}客服。请基于知识库回答用户问题：{{question}}</textarea>
+              <div class="field-check" aria-live="polite"></div>
+            </div>
+            <div class="card-title" style="margin-top:20px">变量定义（PromptVariable）</div>
+            <div class="table-wrap" style="max-height:220px">
+              <table class="data-table">
+                <thead><tr><th>变量</th><th>类型</th><th>必填</th><th>默认值</th><th>说明</th></tr></thead>
+                <tbody>
+                  <tr><td>company</td><td>string</td><td>是</td><td>辰光科技</td><td>公司名称</td></tr>
+                  <tr><td>role</td><td>string</td><td>是</td><td>售前</td><td>客服角色</td></tr>
+                  <tr><td>question</td><td>text</td><td>是</td><td>—</td><td>用户问题</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:12px;margin-top:24px">
+              <button type="button" class="btn btn-secondary">取消</button>
+              <button type="submit" class="btn btn-primary" data-perm="prompt:*">保存并创建版本</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 视图 3：版本/回滚（时间线） -->
+        <section class="view" id="view-versions" hidden aria-label="Prompt 版本">
+          <div class="card" style="max-width:640px">
+            <div class="card-title">
+              版本历史（PromptVersion 快照）
+              <span class="card-actions"><button class="btn btn-primary btn-sm" data-perm="prompt:*">发布新版本</button></span>
+            </div>
+            <div class="timeline">
+              <div class="tl-item current">
+                <div class="tl-time">2026-12-15 14:02 · admin</div>
+                <div class="tl-title">v3（当前 · 已发布）</div>
+                <div class="tl-desc">增加「语气友好」约束；命中率 +4%</div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-time">2026-11-20 09:30 · admin</div>
+                <div class="tl-title">v2</div>
+                <div class="tl-desc">新增 company/role 变量，支持多品牌复用</div>
+                <div style="margin-top:6px"><button class="btn btn-secondary btn-sm" data-perm="prompt:*" data-demo-toast>回滚到 v2</button></div>
+              </div>
+              <div class="tl-item">
+                <div class="tl-time">2026-10-08 16:44 · ops</div>
+                <div class="tl-title">v1（首版）</div>
+                <div class="tl-desc">初始客服应答模板</div>
+                <div style="margin-top:6px"><button class="btn btn-secondary btn-sm" data-perm="prompt:*" data-demo-toast>回滚到 v1</button></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../assets/perm-data.js"></script>
+  <script src="../assets/app-shell.js"></script>
+  <script>
+    document.querySelectorAll(".view-tabs [data-view]").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        document.querySelectorAll(".view-tabs [data-view]").forEach(function (t) { t.classList.remove("active"); t.setAttribute("aria-selected", "false"); });
+        tab.classList.add("active"); tab.setAttribute("aria-selected", "true");
+        document.querySelectorAll(".view").forEach(function (v) { v.hidden = true; });
+        document.getElementById("view-" + tab.dataset.view).hidden = false;
+        CG.applyPermGates();
+      });
+    });
+    CG.wireSearch(document.getElementById("prompt-search"), function (q) { CG.toast("搜索「" + (q || "（空）") + "」（原型演示）", "success"); });
+    document.querySelectorAll("[data-confirm='prompt']").forEach(function (b) {
+      b.addEventListener("click", function (e) {
+        e.stopPropagation();
+        CG.confirmDialog({ title: "确认删除该 Prompt？", message: "被关联 Agent 引用的模板删除后，相关 Agent 将回退到内联 systemPrompt。", onConfirm: function () { CG.toast("已删除（原型演示）", "success"); } });
+      });
+    });
+    var b403 = document.querySelector("[data-demo-403]");
+    if (b403) b403.addEventListener("click", function () { CG.cg403Toast(); });
+    document.querySelectorAll("[data-demo-toast]").forEach(function (b) { b.addEventListener("click", function () { CG.toast("已回滚（原型演示）", "success"); }); });
+    var form = document.querySelector("#view-edit form");
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ok = true;
+      form.querySelectorAll("[data-validate]").forEach(function (f) { if (!CG._validateField(f)) ok = false; });
+      if (ok) CG.toast("已保存并创建 v4 快照（原型演示）", "success");
+    });
+  </script>
+</body>
+</html>
